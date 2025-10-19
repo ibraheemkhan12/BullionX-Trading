@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BullionX Trading | Master Forex & Crypto Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E2A38;
+            --secondary: #D4AF37;
+            --background: #FFFFFF;
+            --light-bg: #F8F9FA;
+            --dark-text: #333333;
+            --light-text: #666666;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .cta-button {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 42, 56, 0.9), rgba(30, 42, 56, 0.9)), url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Success Results Section */
+        .success-results {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .result-icon {
+            background: var(--secondary);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .result-icon i {
+            font-size: 30px;
+            color: white;
+        }
+        
+        .result-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .result-card p {
+            color: var(--light-text);
+        }
+        
+        .counter {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Courses Section */
+        .courses {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .course-header h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .course-header .price {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .course-features {
+            padding: 30px;
+        }
+        
+        .course-features ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 10px;
+        }
+        
+        .course-features ul li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .course-features ul li i {
+            color: var(--success);
+            margin-right: 10px;
+            min-width: 20px;
+        }
+        
+        .course-footer {
+            padding: 0 30px 30px;
+            text-align: center;
+        }
+        
+        /* VIP Group Section */
+        .vip-group {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--secondary);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .pricing-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .pricing-header h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-header .price {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .pricing-header .period {
+            color: #ccc;
+        }
+        
+        .pricing-features {
+            padding: 30px;
+        }
+        
+        .pricing-features ul {
+            list-style: none;
+        }
+        
+        .pricing-features ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pricing-features ul li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        .pricing-footer {
+            padding: 0 30px 30px;
+            text-align: center;
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .review-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        .review-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .review-info p {
+            color: var(--light-text);
+            font-size: 14px;
+        }
+        
+        .review-text {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .review-image {
+            width: 100%;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .star-rating {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .add-review {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .add-review h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .star-rating-input {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .star-rating-input i {
+            font-size: 24px;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .star-rating-input i.active {
+            color: var(--secondary);
+        }
+        
+        .image-upload {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .image-upload label {
+            margin-bottom: 0;
+        }
+        
+        /* Broker Section */
+        .broker {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .broker-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .broker-logo {
+            margin-bottom: 20px;
+        }
+        
+        .broker-logo img {
+            max-width: 200px;
+            height: auto;
+        }
+        
+        .broker-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .broker-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: var(--light-text);
+        }
+        
+        .broker-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .broker-feature {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .broker-feature i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-item i {
+            font-size: 24px;
+            color: var(--secondary);
+            width: 40px;
+        }
+        
+        .contact-item a {
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--secondary);
+        }
+        
+        .free-group {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        /* Professional Logos */
+        .professional-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        
+        .pro-logo {
+            width: 120px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        .pro-logo.forex {
+            background: linear-gradient(135deg, #1E2A38, #2c3e50);
+            color: white;
+        }
+        
+        .pro-logo.crypto {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+        
+        .pro-logo.ict {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .pro-logo.smc {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .form-progress {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .progress-step.active {
+            background: var(--secondary);
+        }
+        
+        .progress-step.completed {
+            background: var(--success);
+        }
+        
+        .progress-line {
+            height: 2px;
+            background: #ddd;
+            flex-grow: 1;
+            margin: 0 5px;
+            align-self: center;
+        }
+        
+        .progress-line.completed {
+            background: var(--success);
+        }
+        
+        /* Language Tags */
+        .language-tag {
+            display: inline-block;
+            background: var(--light-bg);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+            color: var(--light-text);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .professional-logos {
+                gap: 15px;
+            }
+            
+            .pro-logo {
+                width: 100px;
+                height: 50px;
+                font-size: 16px;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Bullion<span>X</span>Trading</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#results">Results</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#vip">VIP Group</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#broker">Broker</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <a href="#vip" class="cta-button">Join VIP Group</a>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Master Forex & Crypto Trading with Proven ICT SMC Strategies</h2>
+            <p>4+ Years Trading Experience • Live Mentorship • VIP Signals</p>
+            
+            <div class="professional-logos">
+                <div class="pro-logo forex">FOREX</div>
+                <div class="pro-logo crypto">CRYPTO</div>
+                <div class="pro-logo ict">ICT</div>
+                <div class="pro-logo smc">SMC</div>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary" id="vip-enroll-btn">Join VIP Group - $100/Month</a>
+                <a href="#" class="btn-secondary" id="course-enroll-btn">Enroll in Course - $300</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Results Section -->
+    <section class="success-results" id="results">
+        <div class="container">
+            <div class="section-title">
+                <h2>Real Student Success Stories</h2>
+                <p>See the proven results from our trading education programs</p>
+            </div>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="counter" id="successCounter">0</div>
+                    <h3>Successful Traders</h3>
+                    <p>Created through our proven trading strategies</p>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Consistent Profit Results</h3>
+                    <p>Verified trading performance with real profit screenshots</p>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Verified Results</h3>
+                    <p>Real student success stories with proof of profits</p>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Live Performance Updates</h3>
+                    <p>Regular updates on current trading performance</p>
+                </div>
+            </div>
+            
+            <div class="section-title">
+              <!-- Real Profit Screenshots Gallery Section -->
+<div class="section-title">
+    <h3>Real Profit Screenshots Gallery</h3>
+    <p>Real trading results from our students</p>
+</div>
+
+<div class="gallery-container">
+    <div class="gallery">
+        <!-- Screenshot 1 - $137,751 Balance -->
+        <div class="gallery-card">
+            <div class="image-container">
+                <img src="https://i.ibb.co/DDJxTVXs/Screenshot-20251018-151632.jpg" alt="$137,751 Trading Balance">
+                <div class="profit-badge">$137,751</div>
+            </div>
+            <div class="card-content">
+                <h4>Multiple Gold Positions</h4>
+                <p>Advanced portfolio management with multiple gold trades</p>
+            </div>
+        </div>
+        
+        <!-- Screenshot 2 - Gold Trading -->
+        <div class="gallery-card">
+            <div class="image-container">
+                <img src="https://i.ibb.co/27Q0XSnQ/Screenshot-20251018-151527.jpg" alt="Gold Trading Analysis">
+                <div class="profit-badge">$76.91</div>
+            </div>
+            <div class="card-content">
+                <h4>Gold Trading Analysis</h4>
+                <p>Professional gold trading with precise entry points</p>
+            </div>
+        </div>
+        
+        <!-- Screenshot 3 - Portfolio Performance -->
+        <div class="gallery-card">
+            <div class="image-container">
+                <img src="https://i.ibb.co/vChMGG7b/Screenshot-20251018-151510.jpg" alt="Portfolio Performance">
+                <div class="profit-badge">$32.00</div>
+            </div>
+            <div class="card-content">
+                <h4>Portfolio Growth</h4>
+                <p>Consistent performance with steady portfolio growth</p>
+            </div>
+        </div>
+        
+        <!-- Screenshot 4 - Trading Results -->
+        <div class="gallery-card">
+            <div class="image-container">
+                <img src="https://i.ibb.co/PZ5r36RV/Screenshot-20251018-151434.jpg" alt="Trading Results">
+                <div class="profit-badge">696%</div>
+            </div>
+            <div class="card-content">
+                <h4>Risk Management</h4>
+                <p>Excellent margin level showing proper risk control</p>
+            </div>
+        </div>
+        
+        <!-- Screenshot 5 - $2,835 Profit -->
+        <div class="gallery-card">
+            <div class="image-container">
+                <img src="https://i.ibb.co/Hfm9tNBf/Screenshot-20251018-151039.jpg" alt="$2,835 Profit">
+                <div class="profit-badge">$2,835</div>
+            </div>
+            <div class="card-content">
+                <h4>Successful Trade</h4>
+                <p>High-profit single trade with perfect execution</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h3 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.section-title p {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.gallery-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.gallery-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: #fff;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-card:hover .image-container img {
+    transform: scale(1.05);
+}
+
+.profit-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card-content {
+    padding: 20px;
+    background: white;
+}
+
+.card-content h4 {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card-content p {
+    color: #7f8c8d;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .section-title h3 {
+        font-size: 2rem;
+    }
+}
+</style> 
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Ibraheem - Trading Mentor</h2>
+                    <p>I am Ibraheem from Balochistan with over 4 years of experience in Forex and Crypto markets. I have mastered ICT SMC, Price Action, and Malaysian SNR Level strategies.</p>
+                    <p>My mission is to empower new traders with proven trading methodologies that deliver real results. Through comprehensive education and personalized mentorship, I help traders develop the skills needed to succeed in the financial markets.</p>
+                    <p>With a focus on risk management and disciplined trading, my students learn not just how to make profits, but how to sustain them over the long term.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://image2url.com/images/1760694725313-98f11a95-1a89-405d-8d03-af4af0f3cec9.jpg" alt="Ibraheem - Trading Mentor">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>ICT SMC Malaysian SNR Level Course</h2>
+                <p>Comprehensive training in proven trading methodologies</p>
+            </div>
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>ICT SMC Course</h3>
+                    <div class="price">$300</div>
+                    <p>6 Months Comprehensive Training</p>
+                </div>
+                <div class="course-features">
+                    <ul>
+                        <li><i class="fas fa-check"></i> Complete ICT SMC Model</li>
+                        <li><i class="fas fa-check"></i> Malaysian SNR Levels</li>
+                        <li><i class="fas fa-check"></i> Price Action Strategies</li>
+                        <li><i class="fas fa-check"></i> Market Structure Analysis</li>
+                        <li><i class="fas fa-check"></i> Risk Management Techniques</li>
+                        <li><i class="fas fa-check"></i> 6 Months Comprehensive Training</li>
+                        <li><i class="fas fa-check"></i> Live Classes (Starting 2026)</li>
+                        <li><i class="fas fa-check"></i> Physical Classes Available</li>
+                        <li><i class="fas fa-check"></i> Research-Based Content</li>
+                        <li><i class="fas fa-check"></i> Proven ICT Concepts</li>
+                    </ul>
+                </div>
+                <div class="course-footer">
+                    <a href="#" class="btn-primary course-enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Group Section -->
+    <section class="vip-group" id="vip">
+        <div class="container">
+            <div class="section-title">
+                <h2>Forex & Crypto VIP Group</h2>
+                <p>Premium trading signals and market analysis</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>1 Month</h3>
+                        <div class="price">$100</div>
+                        <p class="period">per month</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Live Crypto & Forex Signals</li>
+                            <li><i class="fas fa-check"></i> Daily Market Analysis</li>
+                            <li><i class="fas fa-check"></i> Precise Entry/Exit Points</li>
+                            <li><i class="fas fa-check"></i> Risk Management Tips</li>
+                            <li><i class="fas fa-check"></i> Real-time News Updates</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#" class="btn-primary vip-enroll-btn">Join Now</a>
+                    </div>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Best Value</div>
+                    <div class="pricing-header">
+                        <h3>3 Months</h3>
+                        <div class="price">$250</div>
+                        <p class="period">save $50</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Live Crypto & Forex Signals</li>
+                            <li><i class="fas fa-check"></i> Daily Market Analysis</li>
+                            <li><i class="fas fa-check"></i> Precise Entry/Exit Points</li>
+                            <li><i class="fas fa-check"></i> Risk Management Tips</li>
+                            <li><i class="fas fa-check"></i> Real-time News Updates</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#" class="btn-primary vip-enroll-btn">Join Now</a>
+                    </div>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Lifetime</h3>
+                        <div class="price">$500</div>
+                        <p class="period">one-time payment</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Live Crypto & Forex Signals</li>
+                            <li><i class="fas fa-check"></i> Daily Market Analysis</li>
+                            <li><i class="fas fa-check"></i> Precise Entry/Exit Points</li>
+                            <li><i class="fas fa-check"></i> Risk Management Tips</li>
+                            <li><i class="fas fa-check"></i> Real-time News Updates</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                            <li><i class="fas fa-check"></i> Lifetime Access</li>
+                            <li><i class="fas fa-check"></i> All Future Updates</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#" class="btn-primary vip-enroll-btn">Join Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Students Say</h2>
+                <p>Real feedback from our successful traders</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div class="review-info">
+                            <h4>Ahmed</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "The ICT SMC course completely transformed my trading. I went from losing money to consistent profits within 3 months. The mentorship is exceptional!"
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Profit Proof" class="review-image">
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">S</div>
+                        <div class="review-info">
+                            <h4>Sarah</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "This course changed my life. I recovered my investment in the first month itself. The Malaysian SNR Levels really improved my trading accuracy."
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div class="review-info">
+                            <h4>Ali</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "VIP group signals are accurate and timely. The risk management advice saved me from big losses. Now I can analyze the market on my own."
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div class="review-info">
+                            <h4>Mohammad</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Best ICT course I have ever taken. I made 20% profit in just 2 weeks. Now I recommend this course to all my friends who want to learn trading."
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">F</div>
+                        <div class="review-info">
+                            <h4>Farid</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "The ICT SMC course is authentic. I can now analyze the market independently and make good profits. Ibraheem's guidance was very valuable."
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">Z</div>
+                        <div class="review-info">
+                            <h4>Zahra</h4>
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "The mentorship program helped me understand market psychology. Now I trade with confidence and consistency. I've made over $5,000 in profits since joining."
+                    </div>
+                </div>
+            </div>
+            
+            <div class="add-review">
+                <h3>Share Your Success Story</h3>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewName">Your Name</label>
+                        <input type="text" id="reviewName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Your Review</label>
+                        <textarea id="reviewText" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="star-rating-input">
+                            <i class="fas fa-star" data-rating="1"></i>
+                            <i class="fas fa-star" data-rating="2"></i>
+                            <i class="fas fa-star" data-rating="3"></i>
+                            <i class="fas fa-star" data-rating="4"></i>
+                            <i class="fas fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="image-upload">
+                            <label for="reviewImage">Upload Profit Screenshot (Optional)</label>
+                            <input type="file" id="reviewImage" accept="image/*">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Broker Section -->
+    <section class="broker" id="broker">
+        <div class="container">
+            <div class="broker-content">
+                <div class="broker-logo">
+           <div class="circle-image">
+    <img src="https://i.ibb.co/QFK7NKKG/images-2.png" alt="Profile">
+</div>
+
+<style>
+.circle-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.circle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+        </div> <div class="simple-benefits">
+    <h3>XM Broker Key Features:</h3>
+    <ul class="benefits-list">
+        <li>✅ High Leverage up to 1:1000</li>
+        <li>✅ Weekly Trading Competitions</li>
+        <li>✅ Daily Trading Competitions</li>
+        <li>✅ 100% Deposit Bonus</li>
+        <li>✅ Free Credits Available</li>
+        <li>✅ Trade Without Deposit</li>
+        <li>✅ Start with $5 Minimum</li>
+        <li>✅ Fast Order Execution</li>
+        <li>✅ Regulated Broker</li>
+        <li>✅ 24/5 Customer Support</li>
+    </ul>
+</div>
+
+<style>
+.simple-benefits {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    margin: 20px 0;
+}
+
+.simple-benefits h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.benefits-list li {
+    padding: 8px 0;
+    font-size: 1rem;
+    color: #555;
+    border-bottom: 1px solid #eee;
+}
+
+.benefits-list li:last-child {
+    border-bottom: none;
+}
+</style>
+                <h2>XM</h2>
+                <a href="https://www.facebook.com/share/14vmpqWeDb/" class="btn-primary" style="margin-top: 40px;">Take Broker XM</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for any questions</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/923341683757">+92 334 1683757</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook"></i>
+                        <a href="https://www.facebook.com/share/14vmpqWeDb/">Facebook Profile</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-youtube"></i>
+                        <a href="https://youtube.com/@bullinox?si=bzJE4zV7asqt7t-4">YouTube Channel</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://whatsapp.com/channel/0029VbAvK4a9mrGj5Wu0ld34">WhatsApp Channel</a>
+                    </div>
+                    
+                    <div class="free-group">
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BullionX Trading</h3>
+                    <p>Master Forex & Crypto Trading with Proven ICT SMC Strategies</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/14vmpqWeDb/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/923341683757"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://youtube.com/@bullinox?si=bzJE4zV7asqt7t-4"><i class="fab fa-youtube"></i></a>
+                        <a href="https://whatsapp.com/channel/0029VbAvK4a9mrGj5Wu0ld34"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#vip">VIP Group</a></li>
+                        <li><a href="#results">Results</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#broker">Broker Exam</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BullionX Trading. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enrollment Modal -->
+    <div class="modal" id="enrollmentModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="form-title" id="modalTitle">Enrollment Form</h2>
+            
+            <div class="form-progress">
+                <div class="progress-step active" id="step1">1</div>
+                <div class="progress-line" id="line1"></div>
+                <div class="progress-step" id="step2">2</div>
+                <div class="progress-line" id="line2"></div>
+                <div class="progress-step" id="step3">3</div>
+            </div>
+            
+            <form id="enrollmentForm">
+                <!-- Step 1: Personal Details -->
+                <div class="form-step active" id="step1-form">
+                    <h3>Personal Details</h3>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" required>
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="btn-primary" id="nextToStep2">Next Step</button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Program Selection -->
+                <div class="form-step" id="step2-form">
+                    <h3>Program Selection</h3>
+                    <div class="form-group">
+                        <label for="programType">Program Type</label>
+                        <select id="programType" required>
+                            <option value="">Select Program</option>
+                            <option value="vip-1month">VIP Group - 1 Month ($100)</option>
+                            <option value="vip-3months">VIP Group - 3 Months ($250)</option>
+                            <option value="vip-lifetime">VIP Group - Lifetime ($500)</option>
+                            <option value="course">ICT SMC Course ($300)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Trading Experience</label>
+                        <select id="experience" required>
+                            <option value="">Select Experience Level</option>
+                            <option value="beginner">Beginner (0-6 months)</option>
+                            <option value="intermediate">Intermediate (6 months - 2 years)</option>
+                            <option value="advanced">Advanced (2+ years)</option>
+                        </select>
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="btn-secondary" id="backToStep1">Back</button>
+                        <button type="button" class="btn-primary" id="nextToStep3">Next Step</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Payment Method -->
+                <div class="form-step" id="step3-form">
+                    <h3>Payment Method</h3>
+                    <div class="form-group">
+                        <label for="paymentMethod">Select Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="crypto">Cryptocurrency (USDT)</option>
+                        </select>
+                    </div>
+                    
+                    <div id="bankDetails" class="payment-details" style="display: none;">
+                        <h4>Bank Transfer Details</h4>
+                        <p><strong>Bank Name:</strong> UBL (United Bank Limited)</p>
+                        <p><strong>Account Holder:</strong> Ibrahim</p>
+                        <p><strong>Account Number:</strong> PK86UNIL0109000321322605</p>
+                        <p>After making payment, please send the transaction receipt to our WhatsApp.</p>
+                    </div>
+                    
+                    <div id="cryptoDetails" class="payment-details" style="display: none;">
+                        <h4>Cryptocurrency Payment Details</h4>
+                        <p><strong>USDT TRC20:</strong> TUW4njyVrgEH6iZJoqqkpWwX5ewuZPuvY4</p>
+                        <p><strong>USDT BEP20:</strong> 0x494dd747208b9581e1ac5fb1f10171ed2a42b3e3</p>
+                        <p>After making payment, please send the transaction hash to our WhatsApp.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transactionId">Transaction ID/Receipt Number</label>
+                        <input type="text" id="transactionId" required>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn-secondary" id="backToStep2">Back</button>
+                        <button type="submit" class="btn-primary">Complete Enrollment</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Counter Animation
+        function animateCounter() {
+            const counter = document.getElementById('successCounter');
+            const target = 67;
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = Math.floor(current) + '+';
+            }, 20);
+        }
+        
+        // Star Rating for Review Form
+        const stars = document.querySelectorAll('.star-rating-input i');
+        let selectedRating = 0;
+        
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.getAttribute('data-rating'));
+                stars.forEach(s => {
+                    if (parseInt(s.getAttribute('data-rating')) <= selectedRating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', () => {
+                const rating = parseInt(star.getAttribute('data-rating'));
+                stars.forEach(s => {
+                    if (parseInt(s.getAttribute('data-rating')) <= rating) {
+                        s.style.color = '#D4AF37';
+                    } else {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', () => {
+                stars.forEach(s => {
+                    if (parseInt(s.getAttribute('data-rating')) <= selectedRating) {
+                        s.style.color = '#D4AF37';
+                    } else {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+        });
+        
+        // Review Form Submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('reviewName').value;
+            const text = document.getElementById('reviewText').value;
+            
+            if (!name || !text || selectedRating === 0) {
+                alert('Please fill all required fields and select a rating.');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll just show an alert
+            alert('Thank you for your review! It will be published after approval.');
+            
+            // Reset form
+            this.reset();
+            stars.forEach(s => s.classList.remove('active'));
+            selectedRating = 0;
+        });
+        
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', () => {
+            const nav = document.querySelector('nav');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('nav a, .cta-button, .btn-primary, .btn-secondary').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (window.innerWidth <= 768) {
+                            document.querySelector('nav').style.display = 'none';
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Enrollment Modal Functionality
+        const enrollmentModal = document.getElementById('enrollmentModal');
+        const vipEnrollBtn = document.getElementById('vip-enroll-btn');
+        const courseEnrollBtn = document.getElementById('course-enroll-btn');
+        const vipEnrollButtons = document.querySelectorAll('.vip-enroll-btn');
+        const courseEnrollButton = document.querySelector('.course-enroll-btn');
+        const closeModal = document.querySelector('.close-modal');
+        const modalTitle = document.getElementById('modalTitle');
+        
+        // Open modal for VIP enrollment
+        vipEnrollBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            enrollmentModal.style.display = 'block';
+            modalTitle.textContent = 'VIP Group Enrollment';
+            resetForm();
+        });
+        
+        // Open modal for course enrollment
+        courseEnrollBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            enrollmentModal.style.display = 'block';
+            modalTitle.textContent = 'Course Enrollment';
+            resetForm();
+        });
+        
+        // Open modal from VIP pricing cards
+        vipEnrollButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                enrollmentModal.style.display = 'block';
+                modalTitle.textContent = 'VIP Group Enrollment';
+                resetForm();
+            });
+        });
+        
+        // Open modal from course enroll button
+        courseEnrollButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            enrollmentModal.style.display = 'block';
+            modalTitle.textContent = 'Course Enrollment';
+            resetForm();
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            enrollmentModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === enrollmentModal) {
+                enrollmentModal.style.display = 'none';
+            }
+        });
+        
+        // Multi-step form functionality
+        const step1 = document.getElementById('step1-form');
+        const step2 = document.getElementById('step2-form');
+        const step3 = document.getElementById('step3-form');
+        const nextToStep2 = document.getElementById('nextToStep2');
+        const nextToStep3 = document.getElementById('nextToStep3');
+        const backToStep1 = document.getElementById('backToStep1');
+        const backToStep2 = document.getElementById('backToStep2');
+        const enrollmentForm = document.getElementById('enrollmentForm');
+        const paymentMethod = document.getElementById('paymentMethod');
+        const bankDetails = document.getElementById('bankDetails');
+        const cryptoDetails = document.getElementById('cryptoDetails');
+        
+        // Progress steps
+        const progressStep1 = document.getElementById('step1');
+        const progressStep2 = document.getElementById('step2');
+        const progressStep3 = document.getElementById('step3');
+        const progressLine1 = document.getElementById('line1');
+        const progressLine2 = document.getElementById('line2');
+        
+        // Next to Step 2
+        nextToStep2.addEventListener('click', () => {
+            // Validate step 1
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const country = document.getElementById('country').value;
+            
+            if (!fullName || !email || !phone || !country) {
+                alert('Please fill all required fields.');
+                return;
+            }
+            
+            // Move to step 2
+            step1.classList.remove('active');
+            step2.classList.add('active');
+            
+            // Update progress
+            progressStep1.classList.remove('active');
+            progressStep1.classList.add('completed');
+            progressStep2.classList.add('active');
+            progressLine1.classList.add('completed');
+        });
+        
+        // Next to Step 3
+        nextToStep3.addEventListener('click', () => {
+            // Validate step 2
+            const programType = document.getElementById('programType').value;
+            const experience = document.getElementById('experience').value;
+            
+            if (!programType || !experience) {
+                alert('Please fill all required fields.');
+                return;
+            }
+            
+            // Move to step 3
+            step2.classList.remove('active');
+            step3.classList.add('active');
+            
+            // Update progress
+            progressStep2.classList.remove('active');
+            progressStep2.classList.add('completed');
+            progressStep3.classList.add('active');
+            progressLine2.classList.add('completed');
+        });
+        
+        // Back to Step 1
+        backToStep1.addEventListener('click', () => {
+            step2.classList.remove('active');
+            step1.classList.add('active');
+            
+            // Update progress
+            progressStep1.classList.add('active');
+            progressStep2.classList.remove('active');
+            progressStep2.classList.remove('completed');
+            progressLine1.classList.remove('completed');
+        });
+        
+        // Back to Step 2
+        backToStep2.addEventListener('click', () => {
+            step3.classList.remove('active');
+            step2.classList.add('active');
+            
+            // Update progress
+            progressStep2.classList.add('active');
+            progressStep3.classList.remove('active');
+            progressStep3.classList.remove('completed');
+            progressLine2.classList.remove('completed');
+        });
+        
+        // Show payment details based on selection
+        paymentMethod.addEventListener('change', () => {
+            const method = paymentMethod.value;
+            
+            if (method === 'bank') {
+                bankDetails.style.display = 'block';
+                cryptoDetails.style.display = 'none';
+            } else if (method === 'crypto') {
+                bankDetails.style.display = 'none';
+                cryptoDetails.style.display = 'block';
+            } else {
+                bankDetails.style.display = 'none';
+                cryptoDetails.style.display = 'none';
+            }
+        });
+        
+        // Form submission
+        enrollmentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validate step 3
+            const paymentMethodValue = document.getElementById('paymentMethod').value;
+            const transactionId = document.getElementById('transactionId').value;
+            
+            if (!paymentMethodValue || !transactionId) {
+                alert('Please fill all required fields.');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll just show an alert
+            alert('Thank you for your enrollment! We will contact you shortly to confirm your payment and provide access.');
+            
+            // Close modal and reset form
+            enrollmentModal.style.display = 'none';
+            resetForm();
+        });
+        
+        // Reset form function
+        function resetForm() {
+            enrollmentForm.reset();
+            step1.classList.add('active');
+            step2.classList.remove('active');
+            step3.classList.remove('active');
+            
+            // Reset progress
+            progressStep1.classList.add('active');
+            progressStep1.classList.remove('completed');
+            progressStep2.classList.remove('active');
+            progressStep2.classList.remove('completed');
+            progressStep3.classList.remove('active');
+            progressStep3.classList.remove('completed');
+            progressLine1.classList.remove('completed');
+            progressLine2.classList.remove('completed');
+            
+            // Reset payment details
+            bankDetails.style.display = 'none';
+            cryptoDetails.style.display = 'none';
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            animateCounter();
+        });
+    </script>
+</body>
+</html>

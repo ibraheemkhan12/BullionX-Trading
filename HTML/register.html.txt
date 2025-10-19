@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - BullionX Trading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: #1a4789;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .register-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: #1a4789;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .register-btn {
+            width: 100%;
+            background: #1a4789;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .links a {
+            color: #1a4789;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <h1>BULLIONX</h1>
+            <p>Start Trading</p>
+        </div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label>FULL NAME</label>
+                <input type="text" id="fullname" placeholder="Enter full name" required>
+                <div class="error-message" id="nameError">Enter name</div>
+            </div>
+            
+            <div class="form-group">
+                <label>EMAIL</label>
+                <input type="email" id="email" placeholder="Enter email" required>
+                <div class="error-message" id="emailError">Invalid email</div>
+            </div>
+            
+            <div class="form-group">
+                <label>PHONE</label>
+                <input type="tel" id="phone" placeholder="Enter phone" required>
+                <div class="error-message" id="phoneError">Invalid phone</div>
+            </div>
+            
+            <div class="form-group">
+                <label>PASSWORD</label>
+                <input type="password" id="password" placeholder="Create password" required>
+                <div class="error-message" id="passwordError">Weak password</div>
+            </div>
+            
+            <div class="form-group">
+                <label>CONFIRM PASSWORD</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                <div class="error-message" id="confirmError">Passwords don't match</div>
+            </div>
+            
+            <button type="submit" class="register-btn">REGISTER</button>
+            
+            <div class="links">
+                <a href="login.html">Already have account?</a>
+                <a href="index.html">Home</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let fullname = document.getElementById('fullname').value;
+            let email = document.getElementById('email').value;
+            let phone = document.getElementById('phone').value;
+            let password = document.getElementById('password').value;
+            let confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Hide all errors
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+
+            let hasError = false;
+
+            if (fullname.length < 2) {
+                document.getElementById('nameError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (!email.includes('@')) {
+                document.getElementById('emailError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (phone.length < 10) {
+                document.getElementById('phoneError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (password.length < 6) {
+                document.getElementById('passwordError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById('confirmError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (!hasError) {
+                alert('Registration Successful!');
+            }
+        });
+    </script>
+</body>
+</html>
