@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - BullionX Trading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2d5f 0%, #1a4789 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo h1 {
+            color: #0f2d5f;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .form-group input:focus {
+            border-color: #0f2d5f;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(15, 45, 95, 0.1);
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .input-error {
+            border-color: #dc3545 !important;
+            background: #fff5f5 !important;
+        }
+        
+        .success-message {
+            color: #28a745;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .register-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #0f2d5f 0%, #1a4789 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(15, 45, 95, 0.3);
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e1e1;
+        }
+        
+        .links a {
+            color: #0f2d5f;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .links a:hover {
+            color: #1a4789;
+            text-decoration: underline;
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            height: 4px;
+            border-radius: 2px;
+            background: #e1e1e1;
+            overflow: hidden;
+        }
+        
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+        }
+        
+        .strength-weak {
+            background: #dc3545;
+            width: 33%;
+        }
+        
+        .strength-medium {
+            background: #ffc107;
+            width: 66%;
+        }
+        
+        .strength-strong {
+            background: #28a745;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <h1>BULLIONX</h1>
+            <p>Start Your Trading Journey</p>
+        </div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fullname">FULL NAME</label>
+                <input type="text" id="fullname" placeholder="Enter your full name" required>
+                <div class="error-message" id="nameError">Please enter your full name (minimum 2 characters)</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">EMAIL ADDRESS</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">PHONE NUMBER</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                <div class="error-message" id="phoneError">Please enter a valid phone number (minimum 10 digits)</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" placeholder="Create a strong password" required>
+                <div class="password-strength">
+                    <div class="strength-bar" id="passwordStrength"></div>
+                </div>
+                <div class="error-message" id="passwordError">
+                    Password must be at least 8 characters with uppercase, lowercase, and numbers
+                </div>
+                <div class="success-message" id="passwordSuccess">Strong password!</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">CONFIRM PASSWORD</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                <div class="error-message" id="confirmError">Passwords do not match</div>
+                <div class="success-message" id="confirmSuccess">Passwords match!</div>
+            </div>
+            
+            <button type="submit" class="register-btn">CREATE ACCOUNT</button>
+            
+            <div class="links">
+                <a href="login.html">Already have an account?</a>
+                <a href="index.html">Back to Home</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullname = document.getElementById('fullname');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+            
+            let isValid = true;
+            
+            // Reset all errors and success messages
+            resetMessages();
+            
+            // Full Name validation
+            if (fullname.value.trim().length < 2) {
+                showError('nameError');
+                fullname.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                showError('emailError');
+                email.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Phone validation
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            if (!phoneRegex.test(phone.value.replace(/[-()\s]/g, '')) || phone.value.replace(/[-()\s]/g, '').length < 10) {
+                showError('phoneError');
+                phone.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Password validation
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+            if (!passwordRegex.test(password.value)) {
+                showError('passwordError');
+                password.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Confirm Password validation
+            if (password.value !== confirmPassword.value) {
+                showError('confirmError');
+                confirmPassword.classList.add('input-error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                alert('Registration Successful! Welcome to BullionX Trading.');
+                // Here you can add your actual registration logic
+                // For example: window.location.href = 'dashboard.html';
+            }
+        });
+        
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrength');
+            const passwordError = document.getElementById('passwordError');
+            const passwordSuccess = document.getElementById('passwordSuccess');
+            
+            let strength = 0;
+            
+            // Reset
+            strengthBar.className = 'strength-bar';
+            passwordError.style.display = 'none';
+            passwordSuccess.style.display = 'none';
+            
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            if (password.length > 0) {
+                if (strength < 3) {
+                    strengthBar.className = 'strength-bar strength-weak';
+                } else if (strength < 5) {
+                    strengthBar.className = 'strength-bar strength-medium';
+                } else {
+                    strengthBar.className = 'strength-bar strength-strong';
+                    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+                    if (passwordRegex.test(password)) {
+                        passwordSuccess.style.display = 'block';
+                    }
+                }
+            }
+        });
+        
+        // Confirm password real-time validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const confirmError = document.getElementById('confirmError');
+            const confirmSuccess = document.getElementById('confirmSuccess');
+            
+            confirmError.style.display = 'none';
+            confirmSuccess.style.display = 'none';
+            this.classList.remove('input-error');
+            
+            if (confirmPassword.length > 0) {
+                if (password !== confirmPassword) {
+                    confirmError.style.display = 'block';
+                    this.classList.add('input-error');
+                } else {
+                    confirmSuccess.style.display = 'block';
+                }
+            }
+        });
+        
+        // Real-time validation for other fields
+        document.getElementById('fullname').addEventListener('input', function() {
+            if (this.value.trim().length >= 2) {
+                this.classList.remove('input-error');
+                document.getElementById('nameError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('email').addEventListener('input', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailRegex.test(this.value)) {
+                this.classList.remove('input-error');
+                document.getElementById('emailError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('phone').addEventListener('input', function() {
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            const cleanPhone = this.value.replace(/[-()\s]/g, '');
+            if (phoneRegex.test(cleanPhone) && cleanPhone.length >= 10) {
+                this.classList.remove('input-error');
+                document.getElementById('phoneError').style.display = 'none';
+            }
+        });
+        
+        function resetMessages() {
+            // Reset error messages
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            // Reset success messages
+            document.querySelectorAll('.success-message').forEach(success => {
+                success.style.display = 'none';
+            });
+            
+            // Reset input errors
+            document.querySelectorAll('.input-error').forEach(input => {
+                input.classList.remove('input-error');
+            });
+        }
+        
+        function showError(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
